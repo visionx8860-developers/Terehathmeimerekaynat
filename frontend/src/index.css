@@ -1,0 +1,322 @@
+
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #111B52;
+  --color-brand-light: #D6A52A;
+  --color-cream: #F8F3E8;
+  --color-sand: #E9D9B5;
+  --color-muted: #716B61;
+  --color-border: #E9D9B5;
+}
+
+/* GLOBAL RESET */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  width: 100%;
+  min-height: 100vh;
+  background: transparent !important;
+  color: #25233A;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+#root {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  background: transparent !important;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #D6A52A;
+  color: #111B52;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+/* ==================================
+   GLOBAL NATURE VIDEO BACKGROUND
+================================== */
+
+.nature-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+  background: #000;
+}
+
+.nature-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 1;
+  filter: none;
+}
+
+/* Completely remove white overlay */
+
+.nature-overlay {
+  display: none !important;
+}
+
+/* Sound button */
+
+.nature-sound-button {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 99999;
+  padding: 11px 18px;
+  border: 1px solid #D6A52A;
+  border-radius: 30px;
+  background: rgba(17, 27, 82, 0.95);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.nature-sound-button:hover {
+  background: #263775;
+}
+
+/* ==================================
+   WELCOME SCREEN
+================================== */
+
+.welcome-screen {
+  background: radial-gradient(
+    circle at 50% 42%,
+    #243779 0%,
+    #111B52 48%,
+    #080D2B 100%
+  );
+}
+
+.welcome-bg-glow {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: rgba(218, 166, 73, 0.12);
+  filter: blur(100px);
+  animation: backgroundGlow 4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.logo-glow-wrapper {
+  width: min(78vw, 390px);
+  isolation: isolate;
+}
+
+.logo-glow-ring {
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  background: rgba(255, 190, 75, 0.30);
+  filter: blur(45px);
+  animation: logoGlow 3s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.welcome-logo {
+  max-height: 68vh;
+  filter:
+    drop-shadow(0 0 12px rgba(255, 190, 75, 0.35))
+    drop-shadow(0 0 30px rgba(255, 190, 75, 0.16));
+}
+
+.welcome-button {
+  position: relative;
+  z-index: 2;
+  color: #111B52;
+  background: linear-gradient(
+    135deg,
+    #F8E7B3,
+    #D6A52A,
+    #F0D47D
+  );
+  border: 1px solid #F9E6B1;
+  box-shadow:
+    0 0 18px rgba(226, 180, 87, 0.25),
+    0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.welcome-button:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 28px rgba(226, 180, 87, 0.45),
+    0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* ==================================
+   ANIMATIONS
+================================== */
+
+@keyframes logoGlow {
+  from {
+    opacity: 0.45;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes backgroundGlow {
+  from {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes logoCircularRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.welcome-logo-rotate {
+  animation: logoCircularRotate 12s linear infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* ==================================
+   COMMON SECTION SPACING
+================================== */
+
+.section-padding {
+  padding: 80px 5%;
+}
+
+.section-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+/* ==================================
+   TABLET RESPONSIVE
+================================== */
+
+@media (max-width: 1024px) {
+  .section-padding {
+    padding: 65px 4%;
+  }
+}
+
+/* ==================================
+   MOBILE RESPONSIVE
+================================== */
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 50px 5%;
+  }
+
+  html {
+    scroll-padding-top: 75px;
+  }
+}
+
+@media (max-width: 600px) {
+  .nature-sound-button {
+    top: 12px;
+    right: 12px;
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+
+  .nature-background {
+    height: 100vh;
+    height: 100dvh;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-padding {
+    padding: 40px 5%;
+  }
+
+  .logo-glow-wrapper {
+    width: min(88vw, 340px);
+  }
+
+  .welcome-logo {
+    max-height: 62vh;
+  }
+
+  .welcome-button {
+    margin-top: 30px;
+  }
+}
+
+/* ==================================
+   ACCESSIBILITY
+================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
