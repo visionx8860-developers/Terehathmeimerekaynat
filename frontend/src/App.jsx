@@ -21,7 +21,7 @@ import Assessment from "./pages/Assessment";
 // Public Pages
 import Home from "./pages/public/Home";
 import About from "./pages/public/About";
-import OurVision from "./pages/public/OurVision";
+import OurVision from "./pages/public/Ourvision";
 import Services from "./pages/public/Services";
 import HowItWorks from "./pages/public/HowItWorks";
 import Contact from "./pages/public/Contact";
