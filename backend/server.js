@@ -23,6 +23,7 @@ const allowedOrigins = [
   "http://127.0.0.1:5173",
   "https://terehathmeimerkaynat-drab.vercel.app",
   "https://terehathmeimerkaynat-5uddscr4t-vision-x-c85b.vercel.app",
+  "https://terehathmeimerekaynat-qudq.vercel.app",
 ];
 
 app.use(cors({
