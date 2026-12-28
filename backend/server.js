@@ -27,21 +27,29 @@ const allowedOrigins = [
   "https://terehathmeimerekaynat-5uddscr4t-vision-x-c85b.vercel.app",
 
   "https://terehathmeimerekaynat-qudq.vercel.app",
-
   "https://terehathmeimerekaynat-qudq-jb3r1oc7n-vision-x-c85b.vercel.app",
 ];
 
-app.use(cors({
+const corsOptions = {
   origin: function (origin, callback) {
+    console.log("CORS REQUEST ORIGIN:", origin);
+
     if (!origin || allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
 
+    console.error("CORS BLOCKED ORIGIN:", origin);
     return callback(new Error("Not allowed by CORS"));
   },
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
-}));
+  optionsSuccessStatus: 204,
+};
+
+app.use(cors(corsOptions));
+
+// Explicitly handle browser preflight requests
+app.options(/.*/, cors(corsOptions));
 
 // 3. Parse JSON requests
 app.use(express.json({ limit: "5mb" }));
