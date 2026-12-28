@@ -13,6 +13,7 @@ const consentRoutes = require("./routes/consent");
 const { transporter } = require("./config/mailer");
 
 const app = express();
+app.set("trust proxy", 1);
 
 // 1. Security
 app.use(helmet());
