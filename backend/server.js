@@ -2,8 +2,8 @@
 const dotenv = require("dotenv");
 dotenv.config();
 
-const cors = require("cors");
 const express = require("express");
+const cors = require("cors");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 
@@ -13,46 +13,58 @@ const consentRoutes = require("./routes/consent");
 const { transporter } = require("./config/mailer");
 
 const app = express();
+
 app.set("trust proxy", 1);
 
-// 1. Security
-app.use(helmet());
-
-// 2. CORS - Allow React frontend
+// 1. Allowed frontend domains
 const allowedOrigins = [
-  "http://localhost:5173",
-  "http://127.0.0.1:5173",
-
-  "https://terehathmeimerekaynat-drab.vercel.app",
-  "https://terehathmeimerekaynat-5uddscr4t-vision-x-c85b.vercel.app",
-
-  "https://terehathmeimerekaynat-qudq.vercel.app",
-  "https://terehathmeimerekaynat-qudq-jb3r1oc7n-vision-x-c85b.vercel.app",
+  "https://terehaathmeinmerikaynat.com",
+  "https://www.terehaathmeinmerikaynat.com",
+  "https://terehaathmeinmerikaynat-drab.vercel.app"
 ];
 
+// 2. CORS configuration
 const corsOptions = {
   origin: function (origin, callback) {
-    console.log("CORS REQUEST ORIGIN:", origin);
-
     if (!origin || allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
 
     console.error("CORS BLOCKED ORIGIN:", origin);
-    return callback(new Error("Not allowed by CORS"));
+    return callback(new Error("Origin not allowed by CORS"));
   },
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"],
-  optionsSuccessStatus: 204,
+
+  methods: [
+    "GET",
+    "POST",
+    "PUT",
+    "PATCH",
+    "DELETE",
+    "OPTIONS"
+  ],
+
+  allowedHeaders: [
+    "Content-Type",
+    "Authorization",
+    "Accept"
+  ],
+
+  credentials: true,
+  optionsSuccessStatus: 204
 };
 
+// 3. CORS MUST BE FIRST
 app.use(cors(corsOptions));
 
-// Explicitly handle browser preflight requests
+// Explicit OPTIONS preflight handling
 app.options(/.*/, cors(corsOptions));
 
-// 3. Parse JSON requests
+// 4. Security
+app.use(helmet());
+
+// 5. Parse JSON
 app.use(express.json({ limit: "5mb" }));
+
 
 // 4. Rate limiter - Before API routes
 app.use(
