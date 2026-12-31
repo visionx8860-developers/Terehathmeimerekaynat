@@ -18,10 +18,14 @@ app.set("trust proxy", 1);
 
 // 1. Allowed frontend domains
 const allowedOrigins = [
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
   "https://terehaathmeinmerikaynat.com",
   "https://www.terehaathmeinmerikaynat.com",
   "https://terehaathmeinmerikaynat-drab.vercel.app"
 ];
+
+console.log("ALLOWED CORS ORIGINS:", allowedOrigins);
 
 // 2. CORS configuration
 const corsOptions = {
