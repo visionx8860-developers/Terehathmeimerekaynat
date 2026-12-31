@@ -2,25 +2,12 @@ const jwt = require("jsonwebtoken");
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const crypto = require("crypto");
-const nodemailer = require("nodemailer");
+
 const db = require("../db");
 
 const router = express.Router();
 
-const transporter = nodemailer.createTransport({
-  host: "smtp.gmail.com",
-  port: 465,
-  secure: true,
-
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_APP_PASSWORD,
-  },
-
-  connectionTimeout: 20000,
-  greetingTimeout: 20000,
-  socketTimeout: 30000,
-});
+const { sendOTPEmail } = require("../config/mailer");
 
 
 // RESEND REGISTERED USER EMAIL OTP
@@ -95,12 +82,11 @@ router.post("/resend-verification-otp", async (req, res) => {
       [clientId, otpHash, expiresAt]
     );
 
-    await transporter.sendMail({
-      from: `"Tere Haath Mein Meri Kaynat" <${process.env.EMAIL_USER}>`,
-      to: email,
-      subject: "Your New Email Verification OTP",
-      text: `Your new verification OTP is ${otp}. It is valid for 5 minutes. Do not share it with anyone.`,
-    });
+    await sendOTPEmail(
+      email,
+      otp,
+      "Your New Email Verification OTP"
+    );
 
     return res.json({
       success: true,
@@ -152,12 +138,11 @@ router.post("/visitor/send-otp", async (req, res) => {
       [email, otpHash, expiresAt]
     );
 
-    await transporter.sendMail({
-      from: `"Tere Haath Mein Meri Kaynat" <${process.env.EMAIL_USER}>`,
-      to: email,
-      subject: "Your Website Access Verification OTP",
-      text: `Your verification OTP is ${otp}. It is valid for 5 minutes. Do not share it with anyone.`,
-    });
+    await sendOTPEmail(
+      email,
+      otp,
+      "Your Website Access Verification OTP"
+    );
 
     return res.status(200).json({
       success: true,
@@ -351,12 +336,11 @@ router.post("/register", async (req, res) => {
     );
 
     // Send OTP email
-    await transporter.sendMail({
-      from: `"Tere Haath Mein Meri Kaynat" <${process.env.EMAIL_USER}>`,
-      to: cleanEmail,
-      subject: "Your Email Verification OTP",
-      text: `Your OTP is ${otp}. It is valid for 5 minutes. Do not share it with anyone.`,
-    });
+    await sendOTPEmail(
+      cleanEmail,
+      otp,
+      "Your Email Verification OTP"
+    );
 
     return res.status(201).json({
       success: true,
@@ -503,20 +487,20 @@ router.post("/login", async (req, res) => {
 
     const user = users[0];
 
-console.log("LOGIN DEBUG:", {
-  emailFound: !!user.email,
-  registrationStatus: user.registration_status,
-  hashExists: !!user.password_hash,
-  hashLength: user.password_hash?.length,
-  passwordLength: password.length,
-});
+    console.log("LOGIN DEBUG:", {
+      emailFound: !!user.email,
+      registrationStatus: user.registration_status,
+      hashExists: !!user.password_hash,
+      hashLength: user.password_hash?.length,
+      passwordLength: password.length,
+    });
 
-const passwordMatch = await bcrypt.compare(
-  password,
-  user.password_hash
-);
+    const passwordMatch = await bcrypt.compare(
+      password,
+      user.password_hash
+    );
 
-console.log("PASSWORD MATCH:", passwordMatch);
+    console.log("PASSWORD MATCH:", passwordMatch);
 
     if (!passwordMatch) {
       return res.status(401).json({

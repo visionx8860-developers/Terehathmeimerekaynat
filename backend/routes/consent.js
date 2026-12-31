@@ -6,7 +6,7 @@ const PDFDocument = require("pdfkit");
 
 const db = require("../db");
 const authMiddleware = require("../middleware/authMiddleware");
-const { transporter } = require("../config/mailer");
+const { sendNOCEmail } = require("../config/mailer");
 
 const router = express.Router();
 
@@ -275,19 +275,11 @@ router.post("/submit", authMiddleware, async (req, res) => {
     await fs.promises.writeFile(pdfPath, pdfBuffer);
 
     // Email PDF to verified client
-    await transporter.sendMail({
-      from: `"Tere Haath Mein Meri Kaynat" <${process.env.EMAIL_USER}>`,
-      to: client.email,
-      subject: "Your NOC Consent Document",
-      text: "Your NOC consent document is attached. Please keep it for your records.",
-      attachments: [
-        {
-          filename: pdfFileName,
-          content: pdfBuffer,
-          contentType: "application/pdf",
-        },
-      ],
-    });
+    await sendNOCEmail(
+      client.email,
+      pdfBuffer,
+      pdfFileName
+    );
 
     // Update email status after successful sending
     await db.promise().query(
